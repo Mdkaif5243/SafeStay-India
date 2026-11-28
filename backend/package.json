@@ -1,0 +1,27 @@
+{
+  "name": "safestay-india-backend",
+  "version": "1.0.0",
+  "description": "SafeStay India Node.js + Express + MongoDB + Socket.IO + EVM verification backend",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js",
+    "test": "node --test tests/backend.smoke.test.js"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.2.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "json-canonicalize": "^2.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "pdfkit": "^0.16.0",
+    "socket.io": "^4.8.1"
+  }
+}
