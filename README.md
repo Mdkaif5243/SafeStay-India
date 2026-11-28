@@ -113,3 +113,24 @@ Reproduce locally via `python ai-engine/evaluate_model.py`:
 ![Confusion Matrix](docs/benchmarks/confusion_matrix.png)
 ![ROC Curves](docs/benchmarks/roc_curves.png)
 ![Anomaly Score Distribution](docs/benchmarks/score_distribution.png)
+
+## Smart Contract Security & EVM Gas Benchmark
+
+Verified locally via Hardhat EVM (`npx hardhat test` — **22/22 passing unit & adversarial security tests**) covering OpenZeppelin `AccessControl` RBAC, 1-character QR payload tamper rejection, expiry invalidation, unauthorized revoker blocking, and cascading issuer revocation.
+
+| Smart Contract Operation | Gas Used | Est. Cost (Polygon PoS) | On-Chain PII |
+| :--- | :---: | :---: | :---: |
+| `SafeStayRegistry` Deploy | 900,791 | One-time | 0 bytes |
+| `registerIssuer()` | 97,382 | ₹0.2112 | Institutional label only |
+| **`anchorCredential()` (SafeStay Hash)** | **95,373** | **₹0.2069 / tourist** | **0 bytes (DPDP-safe)** |
+| `anchorRawRecord()` (Naive Raw PII) | 368,508 | ₹0.7993 / tourist | ~295 bytes exposed |
+| `verify()` (Read / View) | 0 (off-chain RPC) | **₹0.00** | Read-only |
+| `revokeCredential()` | 52,982 | ₹0.1149 | 0 bytes |
+| `revokeIssuer()` | 30,851 | ₹0.0669 | 0 bytes |
+
+* **Gas Saved per Tourist:** **273,135 gas (`74.12%` reduction)** compared to naive on-chain PII storage
+* **Cost at Scale (10,000 Tourists):** **₹2,069** (SafeStay Zero-PII) vs. **₹7,993** (Naive Raw PII)
+
+Reproduce locally via `cd contracts && npx hardhat test && npx hardhat run scripts/benchmark_gas.js`:
+
+![Smart Contract Gas Benchmark](docs/benchmarks/gas_benchmark.png)
