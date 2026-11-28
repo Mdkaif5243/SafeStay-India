@@ -137,3 +137,14 @@ Reproduce locally via `cd contracts && npx hardhat test && npx hardhat run scrip
 ## System Architecture & Sequence Diagrams
 
 Full 4-tier architecture, privacy-preserving QR verification flow, and real-time AI anomaly/E-FIR sequence diagrams are available in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (natively rendered with Mermaid on GitHub).
+
+## Live Smart Contract Deployment (Ethereum Sepolia Testnet)
+
+| Parameter | Value |
+| :--- | :--- |
+| **Contract** | `SafeStayRegistry.sol` |
+| **Network** | Ethereum Sepolia (`Chain ID: 11155111`) |
+| **Contract Address** | `0x0f48D66169aBcD84D9E14189D1AD954437601B03` |
+| **Transaction Hash** | `0xc94cc82560e8e92989de96f8713c96ffebdd0893154c77594a6514ab6ee7bec6` |
+| **Gas Used** | `6,192,805` |
+| **Block Explorer** | [View on Sepolia Etherscan](https://sepolia.etherscan.io/address/0x0f48D66169aBcD84D9E14189D1AD954437601B03) |

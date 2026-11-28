@@ -1,0 +1,12 @@
+{
+  "contractName": "SafeStayRegistry",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x92dc94D59b8D9a9B5136985b27A60B0e7Db503dF",
+  "contractAddress": "0x0f48D66169aBcD84D9E14189D1AD954437601B03",
+  "transactionHash": "0xc94cc82560e8e92989de96f8713c96ffebdd0893154c77594a6514ab6ee7bec6",
+  "gasUsed": "6192805",
+  "explorerUrl": "https://sepolia.etherscan.io/address/0x0f48D66169aBcD84D9E14189D1AD954437601B03",
+  "transactionUrl": "https://sepolia.etherscan.io/tx/0xc94cc82560e8e92989de96f8713c96ffebdd0893154c77594a6514ab6ee7bec6",
+  "deployedAt": "2026-11-28"
+}
