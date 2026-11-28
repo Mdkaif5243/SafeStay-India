@@ -1,0 +1,91 @@
+# SafeStay India
+
+**Privacy-Preserving Digital Tourist Identity, Blockchain Credential Registry, AI Anomaly Detection & Police Command Center**
+
+100% locally runnable Final Year Project with **zero paid APIs** across a 4-tier modular architecture:
+
+- `contracts/` — Local Hardhat EVM + Solidity (`0.8.24`) + OpenZeppelin `AccessControl` (`SafeStayRegistry.sol`). Stores **zero PII on-chain** (only `keccak256` hash, issuer address, `validUntil`, `revoked`).
+- `backend/` — Node.js + Express + MongoDB (Mongoose `2dsphere` + 7-day TTL indexes) + AES-256-GCM field-level PII encryption + RFC 8785 (`json-canonicalize`) + `secp256k1` rotating QR signing + Socket.IO + `pdfkit` E-FIR PDF generator.
+- `ai-engine/` — Python FastAPI + `scikit-learn` `IsolationForest` + `shapely` corridor deviation (`>500m`) & prolonged inactivity (`<15m` over `>=20m`) + transparent Safety Score (`0–100`) with 2-step escalation (`NONE` / `SOFT_CHECKIN` / `ESCALATE_POLICE`).
+- `frontend/` — React (Vite) + Tailwind CSS + Leaflet (OpenStreetMap) + `leaflet.heat` + `qrcode.react` + `html5-qrcode` + Socket.IO + `EN / हिन्दी` bilingual UI across `/login`, `/gov`, `/tourist`, and `/police`.
+
+---
+
+## Prerequisites
+
+- **Node.js** `>= 20` & **npm**
+- **Python** `3.10+`
+- **Local MongoDB** running on `mongodb://127.0.0.1:27017`
+
+---
+
+## 1-Click Local Startup (Windows)
+
+From the project root:
+
+```powershell
+.\start-local.ps1
+```
+
+This launches 4 terminal windows in order:
+1. Hardhat local EVM node (`http://127.0.0.1:8545`) + deploys `SafeStayRegistry.sol` and exports ABI/address to `backend/config/contract.json`.
+2. Python FastAPI AI Engine (`http://127.0.0.1:8000`).
+3. Node.js Backend (`http://127.0.0.1:5000`) after running `node seed.js`.
+4. React Vite Frontend (`http://localhost:5173`).
+
+---
+
+## Manual Setup & Run Commands
+
+### 1. Smart Contracts (`contracts/`)
+```powershell
+cd contracts
+npm install
+npx hardhat test
+npx hardhat node
+# In another terminal:
+npx hardhat run scripts/deploy.js --network localhost
+```
+
+### 2. Python AI Engine (`ai-engine/`)
+```powershell
+cd ai-engine
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe test_ai.py
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+### 3. Node.js Backend (`backend/`)
+```powershell
+cd backend
+npm install
+npm test
+node seed.js
+npm start
+```
+
+### 4. React Frontend (`frontend/`)
+```powershell
+cd frontend
+npm install
+npm run build
+npm run dev
+```
+
+---
+
+## Seeded Demo Login Credentials (All Passwords: `Password@123`)
+
+| Role | Email | Badge ID | Portal Route |
+| :--- | :--- | :--- | :--- |
+| **FRRO India (Gov Issuer)** | `frro@safestay.gov.in` | `FRRO-IND-01` | `/gov` |
+| **Taj Heritage Hotel (Issuer & Verifier)** | `concierge@tajheritage.in` | `HTL-TAJ-01` | `/gov` |
+| **Tourist Police Officer** | `inspector.sharma@police.gov.in` | `POL-ML-104` | `/police` |
+| **Demo Tourist** | `tourist@demo.com` | `TST-DEMO-01` | `/tourist` |
+
+---
+
+## Viva & Architecture Documentation
+
+See [VIVA_NOTES.md](./VIVA_NOTES.md) for Hinglish dry-runs, tough examiner Q&As for every phase, and the 5-minute live demo checklist.
