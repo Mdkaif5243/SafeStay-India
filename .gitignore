@@ -11,3 +11,4 @@ contracts/cache/
 contracts/artifacts/
 contracts/typechain-types/
 VIVA_NOTES.md
+frontend/.vite/
