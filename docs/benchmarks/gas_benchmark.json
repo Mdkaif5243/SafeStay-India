@@ -1,0 +1,72 @@
+{
+  "network_reference": {
+    "chain": "Polygon PoS (EVM compatible)",
+    "gas_price_gwei": 300,
+    "pol_price_inr": 7.23
+  },
+  "operations": {
+    "deploy_safestay_registry": {
+      "gas": 900791,
+      "pol": 0.270237,
+      "inr": 1.9538
+    },
+    "deploy_naive_pii_registry": {
+      "gas": 339240,
+      "pol": 0.101772,
+      "inr": 0.7358
+    },
+    "register_issuer": {
+      "gas": 97382,
+      "pol": 0.029215,
+      "inr": 0.2112
+    },
+    "anchor_credential_safestay_avg": {
+      "gas": 95373,
+      "samples": [
+        95375,
+        95375,
+        95375,
+        95363,
+        95375
+      ],
+      "on_chain_pii_bytes": 0,
+      "pol": 0.028612,
+      "inr": 0.2069
+    },
+    "anchor_credential_naive_pii_avg": {
+      "gas": 368508,
+      "samples": [
+        368499,
+        346265,
+        346192,
+        390719,
+        390864
+      ],
+      "on_chain_pii_bytes": 295,
+      "pol": 0.110552,
+      "inr": 0.7993
+    },
+    "verify_credential_view": {
+      "evm_execution_gas": 33196,
+      "rpc_caller_gas_cost": 0,
+      "pol": 0,
+      "inr": 0
+    },
+    "revoke_credential": {
+      "gas": 52982,
+      "pol": 0.015895,
+      "inr": 0.1149
+    },
+    "revoke_issuer": {
+      "gas": 30851,
+      "pol": 0.009255,
+      "inr": 0.0669
+    }
+  },
+  "comparison": {
+    "gas_saved_per_tourist": 273135,
+    "gas_reduction_percent": 74.12,
+    "cost_for_10000_tourists_safestay_inr": 2069,
+    "cost_for_10000_tourists_naive_pii_inr": 7993
+  }
+}
