@@ -1,0 +1,82 @@
+{
+  "Static Rule-Based": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1_score": 0.8889,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "latency_ms_per_ping": 0.051,
+    "confusion_matrix": {
+      "tn": 1000,
+      "fp": 0,
+      "fn": 60,
+      "tp": 240
+    },
+    "category_recall": {
+      "Route Deviation": 1.0,
+      "Prolonged Inactivity": 1.0,
+      "High-Risk Zone / Speed": 1.0,
+      "Subtle Multi-Factor": 0.0
+    }
+  },
+  "One-Class SVM (RBF)": {
+    "precision": 0.9095,
+    "recall": 0.7033,
+    "f1_score": 0.7932,
+    "roc_auc": 0.9257,
+    "false_positive_rate": 0.021,
+    "latency_ms_per_ping": 0.886,
+    "confusion_matrix": {
+      "tn": 979,
+      "fp": 21,
+      "fn": 89,
+      "tp": 211
+    },
+    "category_recall": {
+      "Route Deviation": 0.7625,
+      "Prolonged Inactivity": 0.9375,
+      "High-Risk Zone / Speed": 0.9375,
+      "Subtle Multi-Factor": 0.0
+    }
+  },
+  "Local Outlier Factor": {
+    "precision": 0.4567,
+    "recall": 0.3167,
+    "f1_score": 0.374,
+    "roc_auc": 0.6688,
+    "false_positive_rate": 0.113,
+    "latency_ms_per_ping": 2.107,
+    "confusion_matrix": {
+      "tn": 887,
+      "fp": 113,
+      "fn": 205,
+      "tp": 95
+    },
+    "category_recall": {
+      "Route Deviation": 0.2375,
+      "Prolonged Inactivity": 0.2125,
+      "High-Risk Zone / Speed": 0.1,
+      "Subtle Multi-Factor": 0.85
+    }
+  },
+  "SafeStay IsolationForest": {
+    "precision": 0.9669,
+    "recall": 0.9733,
+    "f1_score": 0.9701,
+    "roc_auc": 0.9988,
+    "false_positive_rate": 0.01,
+    "latency_ms_per_ping": 20.542,
+    "confusion_matrix": {
+      "tn": 990,
+      "fp": 10,
+      "fn": 8,
+      "tp": 292
+    },
+    "category_recall": {
+      "Route Deviation": 0.9,
+      "Prolonged Inactivity": 1.0,
+      "High-Risk Zone / Speed": 1.0,
+      "Subtle Multi-Factor": 1.0
+    }
+  }
+}

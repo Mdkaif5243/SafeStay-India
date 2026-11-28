@@ -89,3 +89,27 @@ npm run dev
 ## Viva & Architecture Documentation
 
 See [VIVA_NOTES.md](./VIVA_NOTES.md) for Hinglish dry-runs, tough examiner Q&As for every phase, and the 5-minute live demo checklist.
+
+## AI Model Benchmarking & Evaluation
+
+Evaluated on an unseen held-out test set (**N = 1,300** trajectory pings covering normal tourism, route deviations, prolonged inactivity, restricted zone intrusions, and subtle multi-factor anomalies):
+
+| Model | Precision | Recall | F1-Score | ROC-AUC | FPR | Avg Latency / Ping |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Static Rule-Based | 100.0% | 80.0% | 88.9% | 100.0% | 0.0% | 0.05 ms |
+| One-Class SVM (RBF) | 91.0% | 70.3% | 79.3% | 92.6% | 2.1% | 0.89 ms |
+| Local Outlier Factor | 45.7% | 31.7% | 37.4% | 66.9% | 11.3% | 2.11 ms |
+| **SafeStay IsolationForest** | **96.7%** | **97.3%** | **97.0%** | **99.9%** | **1.0%** | **20.54 ms** |
+
+### Scenario-Wise Recall (Why Hybrid AI + Geofencing Matters)
+* **Subtle Multi-Factor Anomalies:** Static Rules = `0.0%` vs. **SafeStay IsolationForest = `100.0%`**
+* **Prolonged Inactivity & High-Risk Zones:** Both achieve **`100.0%`** recall
+* **Sharp Route Deviation (`>500m`):** Static Rules (`100.0%`) complement IsolationForest (`90.0%`), validating SafeStay's hybrid `Shapely + IsolationForest` pipeline
+
+### Evaluation Charts
+Reproduce locally via `python ai-engine/evaluate_model.py`:
+
+![Model Comparison](docs/benchmarks/model_comparison.png)
+![Confusion Matrix](docs/benchmarks/confusion_matrix.png)
+![ROC Curves](docs/benchmarks/roc_curves.png)
+![Anomaly Score Distribution](docs/benchmarks/score_distribution.png)
