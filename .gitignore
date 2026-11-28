@@ -1,0 +1,13 @@
+node_modules/
+**/node_modules/
+**/package-lock.json
+.env
+backend/.env
+ai-engine/.venv/
+ai-engine/__pycache__/
+**/__pycache__/
+frontend/dist/
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+VIVA_NOTES.md
