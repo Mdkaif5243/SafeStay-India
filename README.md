@@ -134,3 +134,6 @@ Verified locally via Hardhat EVM (`npx hardhat test` — **22/22 passing unit & 
 Reproduce locally via `cd contracts && npx hardhat test && npx hardhat run scripts/benchmark_gas.js`:
 
 ![Smart Contract Gas Benchmark](docs/benchmarks/gas_benchmark.png)
+## System Architecture & Sequence Diagrams
+
+Full 4-tier architecture, privacy-preserving QR verification flow, and real-time AI anomaly/E-FIR sequence diagrams are available in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (natively rendered with Mermaid on GitHub).
