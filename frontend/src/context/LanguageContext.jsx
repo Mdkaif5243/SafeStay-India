@@ -20,7 +20,7 @@ const TRANSLATIONS = {
       "Encrypt PII with AES-256-GCM off-chain and anchor only the keccak256 credential hash on EVM.",
     fillSampleBtn: "Fill Sample Tourist",
     anchorBtn: "Issue & Anchor on Blockchain",
-    anchoringBtn: "Anchoring to Hardhat EVM...",
+    anchoringBtn: "Anchoring to Sepolia EVM...",
     receiptTitle: "On-Chain Anchoring Receipt",
     touristTitle: "Tourist Digital Safety Companion",
     touristSubtitle:

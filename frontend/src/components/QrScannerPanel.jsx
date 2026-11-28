@@ -309,11 +309,11 @@ export default function QrScannerPanel({ onScanComplete }) {
             </div>
             {result.credential.txHash && (
               <div className="flex justify-between gap-2">
-                <span className="text-slate-400">On-Chain TxHash</span>
-                <span className="font-mono text-sky-300">
+                <span className="text-slate-400">Sepolia TxHash</span>
+                <a href={`https://sepolia.etherscan.io/tx/${result.credential.txHash}`} target="_blank" rel="noopener noreferrer" className="font-mono text-sky-300 underline hover:text-sky-200" title={result.credential.txHash}>
                   {result.credential.txHash.slice(0, 12)}...
                   {result.credential.txHash.slice(-6)}
-                </span>
+                 &#8599;</a>
               </div>
             )}
             <div className="flex justify-between gap-2">

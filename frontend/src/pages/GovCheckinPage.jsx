@@ -359,10 +359,10 @@ export default function GovCheckinPage() {
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-400">Hardhat TxHash</span>
-                  <span className="font-mono text-sky-300" title={receipt.txHash}>
+                  <span className="text-slate-400">Sepolia TxHash</span>
+                  <a href={`https://sepolia.etherscan.io/tx/${receipt.txHash}`} target="_blank" rel="noopener noreferrer" className="font-mono text-sky-300 underline hover:text-sky-200" title={receipt.txHash}>
                     {truncateHex(receipt.txHash)}
-                  </span>
+                   &#8599;</a>
                 </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-slate-400">Valid Until</span>

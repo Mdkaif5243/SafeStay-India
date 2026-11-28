@@ -58,7 +58,7 @@ export default function LoginPage() {
           <div className="mt-8 space-y-3 border-t border-slate-800/80 pt-6 text-xs text-slate-400">
             <div className="flex items-center justify-between">
               <span>EVM Registry</span>
-              <span className="font-mono text-emerald-400">Hardhat Local (31337)</span>
+              <span className="font-mono text-emerald-400">Ethereum Sepolia (11155111)</span>
             </div>
             <div className="flex items-center justify-between">
               <span>PII Encryption</span>
